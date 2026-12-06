@@ -2,7 +2,7 @@
 
 這個工具回答一個問題：**我現在的訓練課表和飲食安排，按照公開的運動科學與營養文獻來看，配置合不合理？**
 
-線上試用：https://fitness-training-diet-plan.streamlit.app/
+線上試用：https://fitness-training-diet-plan-tw.streamlit.app/
 
 本系統是「公開運動科學與營養文獻公式之自動化試算工具」，不提供個人化醫療或營養處方。
 

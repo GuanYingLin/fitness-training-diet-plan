@@ -23,7 +23,7 @@ from typing import Optional
 # ---------------------------------------------------------------------------
 
 AUTHOR = "林冠穎"
-GITHUB_URL = "https://github.com/t20250425/fitness-training-diet-plan"
+GITHUB_URL = "https://github.com/GuanYingLin/fitness-training-diet-plan"
 DATA_UPDATED = "2026-12-06"  # 文獻公式與基準的最後查證日
 DISCLAIMER = ("本系統為公開運動科學與營養文獻公式之自動化試算工具，結果為族群平均值的粗估，"
               "不構成個人化醫療、營養或訓練處方。患有慢性病、懷孕、未成年或有飲食疾患者，"
