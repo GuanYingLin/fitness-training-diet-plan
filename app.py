@@ -188,7 +188,10 @@ for w in E.warnings(r):
 
 st.markdown("\n".join(f"{i}. {s}" for i, s in enumerate(E.key_points(r), start=1)))
 
-k1, k2, k3, k4 = st.columns(4)
+# 2×2 排列：側欄展開時主畫面在 800–1024px 寬只剩約 500–720px，四欄並排每張卡僅約 100–126px，
+# 標籤、數值與 delta 都會被截斷；兩欄可讓每張卡寬度加倍
+k1, k2 = st.columns(2)
+k3, k4 = st.columns(2)
 lo, hi = r.target_kcal
 k1.metric("計畫攝取 vs 目標熱量", f"{r.intake_kcal:,.0f} kcal",
           f"{r.intake_kcal - r.target_mid:+,.0f} vs 目標中點 {r.target_mid:,.0f}", delta_color="off",

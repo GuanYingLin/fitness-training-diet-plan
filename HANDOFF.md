@@ -56,6 +56,9 @@
 - [x] 已初始化 Git 並推上 GitHub `main`。
 - [x] 已部署到 Streamlit Community Cloud（主程式 `app.py`，連接 GuanYingLin/fitness-training-diet-plan）：
   https://fitness-training-diet-plan-tw.streamlit.app/ ，網址已寫進 README。
+- [x] 窄螢幕 KPI 截斷（2026-12-07）：KPI 由四欄並排改為 2×2（`st.columns(2)` 兩列），標籤文字未變。
+  實測：原本側欄展開時 1024px 每張卡僅 126px、800px 僅 102px，數值被截成「2,59…」；
+  修改後 800px 每張 221px、手機 375px 堆疊為 343px，標籤／數值／delta 皆無截斷。
 
 ## 3. 踩坑紀錄與限制
 
@@ -66,6 +69,7 @@
   - 長條圖的中文 x 標籤會被轉成直排，要設 `labelAngle=0`。y 軸若不指定 domain 會被截在 20，10–20 色帶就蓋滿整張圖，所以 y 上限要動態設為 ≥ 26。
   - 用 pandas Styler 加黃底時，浮點數會顯示成 `2.000000`，要再加 `.format({...})`。
   - 瀏覽器自動化時，對 Streamlit selectbox 用 `form_input` 只會把字打進搜尋框，必須實際點選下拉選項。
+  - 線上版的 App 包在 iframe 裡，直接點外層頁面打不開下拉選單；自動化測試時改開 `https://fitness-training-diet-plan-tw.streamlit.app/~/+/`。
   - 第一版測試的期望值寫錯：熱量差剛好 100 kcal 屬於 ⚠️（判定條件是 `≤ 100`）；作者範例 2.0 g/kg 剛好等於減脂下限，所以是 ✅。
 - **不能更動的紅線**
   - `engine.py` 不可 import streamlit，UI 和計算要維持分離。
@@ -88,7 +92,7 @@
 
 ## 4. 下一步待辦清單（依優先順序）
 
-1. **檢查線上版與窄螢幕／手機版面**：先在線上網址確認空白頁、範例切換正常。寬度約 800px 時，KPI 卡的標籤和數值會被截斷（例如「計畫攝取 vs 目標熱量」）。可以考慮窄版改成 2×2 排列，或縮短 delta 文字。調整時要注意 `tests/test_app.py` 有斷言 KPI 標籤的文字。
+1. ~~**檢查線上版與窄螢幕／手機版面**~~ ✅ 已完成（2026-12-07）：線上版空白頁與作者範例正常；KPI 改為 2×2，800px 與手機寬度皆無截斷（詳見第 2 節）。
 2. **確認最低版本**：在 Streamlit 1.45 跑一次測試。如果不相容，就把 `requirements.txt` 的下限調高。
 3. **書目查證**：逐條核對 `engine.ASSUMPTIONS_MD` 的 15 筆文獻（卷期、頁碼），尤其是 Compendium 2024 的重訓 MET 值，以及飲水 30–35 ml/kg 的出處。
 4. **功能擴充（可選）**
