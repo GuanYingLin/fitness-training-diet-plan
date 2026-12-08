@@ -5,6 +5,8 @@
 """
 import importlib
 
+from pathlib import Path
+
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -15,6 +17,8 @@ import engine as E
 importlib.reload(E)
 
 st.set_page_config(page_title="個人健身訓練與飲食計畫評估", layout="wide")
+# 深黑極簡數據風：底色與文字色在 .streamlit/config.toml，補充樣式在 theme.css
+st.html(f"<style>{Path(__file__).with_name('theme.css').read_text(encoding='utf-8')}</style>")
 
 SEX_OPTIONS = {"未填": None, "男": "male", "女": "female"}
 SEX_LABEL = {v: k for k, v in SEX_OPTIONS.items()}
@@ -28,10 +32,10 @@ CASE_OPTIONS = list(E.CASES)  # 「自行輸入（清空）」排第一，開啟
 FMT_INT = "%.0f"
 FMT_1 = "%.1f"
 
-COLOR_ACTUAL = "#1F5C46"  # 計畫值：深綠
-COLOR_RANGE = "#C9D8CF"  # 文獻建議區間：淺綠
-COLOR_WARN = "#C0392B"  # 超出區間：紅
-HIGHLIGHT_ROW = "background-color: #FFF3B0; color: #31333F; font-weight: 600"  # 目前組數：淺黃底
+COLOR_ACTUAL = "#38BDF8"  # 計畫值：亮青
+COLOR_RANGE = "#64748B"  # 文獻建議區間：灰藍
+COLOR_WARN = "#F87171"  # 超出區間：紅（深底上看得清楚）
+HIGHLIGHT_ROW = "background-color: #0C4A6E; color: #F9FAFB; font-weight: 600"  # 目前組數：深青底白字
 
 
 # ---------------------------------------------------------------------------
@@ -234,7 +238,7 @@ actual = alt.Chart(mdf).mark_point(size=220, filled=True, shape="diamond").encod
                     legend=alt.Legend(title="計畫值", orient="bottom")),
     tooltip=["營養素", "公克", "熱量(kcal)", "實際占比(%)", "判定"])
 st.altair_chart(alt.layer(range_bar, actual).properties(height=220), width="stretch")
-st.caption("淺綠色長條為文獻建議區間（蛋白質、碳水由 g/kg 換算成占目前計畫熱量的比例；脂肪為 20–35%），"
+st.caption("灰藍色長條為文獻建議區間（蛋白質、碳水由 g/kg 換算成占目前計畫熱量的比例；脂肪為 20–35%），"
            "菱形為你的計畫值。")
 
 st.subheader("各肌群每週有效組數 vs 10–20 組肌肥大區間")
@@ -247,11 +251,11 @@ bars = alt.Chart(vdf).mark_bar(size=36).encode(
     y=alt.Y("每週組數:Q", title="每週有效組數", scale=alt.Scale(domain=[0, y_max])),
     color=alt.Color("判定:N", scale=alt.Scale(
         domain=["最佳肌肥大區間", "刺激不足", "恢復負擔／垃圾容量風險", "未安排"],
-        range=[COLOR_ACTUAL, "#E1A33B", COLOR_WARN, "#948E82"]),
+        range=[COLOR_ACTUAL, "#FBBF24", COLOR_WARN, "#6B7280"]),
         legend=alt.Legend(title="判定", orient="bottom")),
     tooltip=["肌群", "每週組數", "判定"])
 st.altair_chart(alt.layer(band, bars).properties(height=260), width="stretch")
-st.caption("淺綠色色帶為 10–20 組的最佳肌肥大區間（Schoenfeld 等 2017；Baz-Valle 等 2022）。")
+st.caption("灰藍色色帶為 10–20 組的最佳肌肥大區間（Schoenfeld 等 2017；Baz-Valle 等 2022）。")
 
 # ===========================================================================
 # 計算依據
@@ -271,7 +275,7 @@ with st.expander("我選的分化模式和每週天數搭得起來嗎？（訓�
 with st.expander("每個肌群加減幾組會怎樣？（每週組數敏感度分析）", expanded=False):
     st.markdown(f"假設五大肌群採相同組數，其他條件維持目前設定（每週 {p.training_days} 天、"
                 f"每次 {p.session_minutes:.0f} 分鐘、每肌群 {r.frequency:.2g} 次/週）。"
-                "黃底列為最接近你目前平均組數的一列。")
+                "深青底列為最接近你目前平均組數的一列。")
     rows = E.volume_sensitivity(r)
     hi_idx = E.current_volume_row_index(r, rows)
     styled = pd.DataFrame(rows).style.apply(
